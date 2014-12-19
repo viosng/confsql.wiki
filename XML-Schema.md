@@ -1,6 +1,6 @@
 # General schema
 ```xml
-<query id = "<query id to reference on it's result from parent queries>" type = "...">
+<query id = "..." type = "...">
     <parameters>
         <parameter name = "..." value = "..."/>
         ...
