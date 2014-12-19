@@ -15,6 +15,8 @@
         ...
         <query>...</query>
         <expression type = "...">...</expression>
+        ...
+        <expression type = "...">...</expression>
     </arguments>
 </query>
 ```
@@ -27,6 +29,7 @@ There are such expressions:
 * `function calls`
 * constants
 * object attributes
+* nest object
 
 that can be structured as tree
 >               *
@@ -46,7 +49,7 @@ that equals `3 * (emp.salary + dep.bonus)` and finally is expressed via XML as
 </expression>
 ```
 ## 2. Schema
-...
+Schema structure introduces result object's structure that can be declared as expression list
 ### Types
 | Type        | description   |
 | ------------|---------------|
