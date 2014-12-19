@@ -80,7 +80,6 @@ This tag contains nested query arguments - subqueries and expressions
 ```xml
 <arguments>
     <query type = "filter">...</query>
-
     <query type = "primary">...</query>
     <expression type = "==">
         <expression type = "attribute" name = "id" ref = "emp"/>
