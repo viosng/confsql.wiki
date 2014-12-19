@@ -49,14 +49,22 @@ that equals `3 * (emp.salary + dep.bonus)` and finally is expressed via XML as
 </expression>
 ```
 ## 2. Schema
-Schema structure introduces result object's structure that can be declared as expression list
-### Types
-| Type        | description   |
-| ------------|---------------|
-| * | |
-| field | |
-| group | |
-
+Schema structure introduces result object's structure that can be declared as expression list. 
+Example:
+```xml
+<schema>
+    <expression type = "attribute" name = "id" ref = "emp"/>
+    <expression type = "attribute" name = "name" ref = "dep"/>
+    <expression type = "*">
+        <expression type = "constant" value = "3"/>
+        <expression type = "+">
+            <expression type = "attribute" name = "salary" ref = "emp"/>
+            <expression type = "attribute" name = "bonus" ref = "dep"/>
+        </expression>
+    </expression>
+</schema>
+```
+Here we selects `emp.id, dep.name, 3 * (emp.salary + dep.bonus)' from query result.
 ---
 ## 3. Query
 ...
