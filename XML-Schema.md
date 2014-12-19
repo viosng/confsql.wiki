@@ -6,8 +6,9 @@
         ...
     </parameters>
     <schema>
-        <attribute type = "..." .../>
+        <expression type = "...">...</expression>
         ...
+        <expression type = "...">...</expression>
     </schema>
     <arguments>
         <query>...</query>
@@ -44,8 +45,6 @@ that equals `3 * (emp.salary + dep.bonus)` and finally is expressed via XML as
     </expression>
 </expression>
 ```
- 
-
 ## 2. Schema
 ...
 ### Types
