@@ -1,12 +1,12 @@
 # General schema
 ```xml
-<query id = "<query id to reference on it's result from parent queries>" name = "...">
+<query id = "<query id to reference on it's result from parent queries>" type = "...">
     <parameters>
         <parameter name = "..." value = "..."/>
         ...
     </parameters>
     <schema>
-        <attribute type = "field|nest_result" ref = "<argument reference>"/>
+        <attribute type = "..." .../>
         ...
     </schema>
     <arguments>
@@ -17,9 +17,55 @@
     </arguments>
 </query>
 ```
-# Queries
+---
+# Elements
+## 1. Expressions
+There are such expressions:
+* binary: `+, -, *, /, ^, and, or, in, >, <, <=, >=, ==`
+* unary : `not, -`
+* `function calls`
+* constants
+* object attributes
+
+that can be structured as tree
+>               *
+           /     \
+        3         +
+               /     \
+        emp.salary dep.bonus
+
+that equals `3 * (emp.salary + dep.bonus)` and finally is expressed via XML as
+```xml
+<expression type = "*">
+    <expression type = "constant" value = "3"/>
+    <expression type = "+">
+        <expression type = "attribute" name = "salary" ref = "emp"/>
+        <expression type = "attribute" name = "bonus" ref = "dep"/>
+    </expression>
+</expression>
+```
+ 
+
+## 2. Schema
 ...
-## Types
+### Types
+| Type        | description   |
+| ------------|---------------|
+| * | |
+| field | |
+| group | |
+
+---
+## 3. Query
+...
+### Types
+1. Filter - per object operation
+XML template:
+```xml
+<query id = "..." type="filter">
+    
+</query>
+```
 | Type        | description   |
 | ------------|---------------|
 | filter      |  |
@@ -31,15 +77,7 @@
 | group join| |
 | Set-theoretical operators| |
 
-# Schema
+---
+## 4. Arguments
 ...
-## Types
-| Type        | description   |
-| ------------|---------------|
-| field | |
-| group | |
-
-# Arguments
-...
-# Expressions
-...
+---
