@@ -64,9 +64,32 @@ Example:
     </expression>
 </schema>
 ```
-Here we selects `emp.id, dep.name, 3 * (emp.salary + dep.bonus)' from query result.
+Here we selects `emp.id, dep.name, 3 * (emp.salary + dep.bonus)` from query result.
+
+## 3. Parameters
+Parameters are need to configure our query (to specify query algorithm, its constants, external library paths and etc.). Every parameter tag has two attributes: name and value.
+```xml
+<parameters>
+    <parameter name = "algorithm" value = "hash join"/>
+    ...
+</parameters>
+```
 ---
-## 3. Query
+## 4. Arguments
+This tag contains nested query arguments - subqueries and expressions
+```xml
+<arguments>
+    <query type = "filter">...</query>
+
+    <query type = "primary">...</query>
+    <expression type = "==">
+        <expression type = "attribute" name = "id" ref = "emp"/>
+        <expression type = "attribute" name = "id" ref = "dep"/>
+    </expression>
+</arguments>
+```
+---
+## 5. Query
 ...
 ### Types
 1. Filter - per object operation
@@ -87,7 +110,4 @@ XML template:
 | group join| |
 | Set-theoretical operators| |
 
----
-## 4. Arguments
-...
 ---
