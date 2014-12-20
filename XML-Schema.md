@@ -93,7 +93,6 @@ This tag contains nested query arguments - subqueries and expressions
 ```
 ---
 ## 5. Query
-...
 ### Types
 ####1. Filter
 
