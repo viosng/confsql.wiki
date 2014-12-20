@@ -1,4 +1,4 @@
-All these materials are based on [publication](http://dl.acm.org/citation.cfm?doid=2383276.2383278) of Boris Novikov, Anna Yarygina and Natalia Vassilieva.
+All these materials are based on the [publication](http://dl.acm.org/citation.cfm?doid=2383276.2383278) of Boris Novikov, Anna Yarygina and Natalia Vassilieva.
 
 # General schema
 ```xml
