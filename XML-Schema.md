@@ -235,6 +235,4 @@ We need to define an  object attribute where this group is stored to unnest obje
     </arguments>
 </query>
 ```
-
 The group join xml template contains two subqueries to join with predicate and an expression that will be used by aggregation operator. The aggregation function need to be defined in schema tag.
----
