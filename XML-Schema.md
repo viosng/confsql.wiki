@@ -31,7 +31,7 @@ There are such expressions:
 * `function calls`
 * constants
 * object attributes
-* nest object
+* group object
 
 that can be structured as tree
 >               *
@@ -154,25 +154,88 @@ This template has two subqueries to join with some predicate that can be specifi
 
 #####XML template:
 ```xml
-<query id = "..." type = "join">
+<query id = "..." type = "aggregation">
     <parameters>...</parameters>
+    <schema>
+        <expression type="function" name = "...">
+            <expression type = "group"/>
+        </expression>
+        ...
+    </schema>
     <arguments>
-        <query ...>...</query>
         <query ...>...</query>
         <expression ...>...</expression>
     </arguments>
 </query>
 ```
 
-| Type        | description   |
-| ------------|---------------|
-| filter      |  |
-| fusion      | |
-| join | |
-| aggregation | |
-| nest| |
-| unnest| |
-| group join| |
-| Set-theoretical operators| |
+Such template shows that aggregation operator should contain subquery, expression to group by and schema definition where it will be specified what a function will be evaluated on grouped objects.
 
+####5. Nest
+
+>The nest operation is a special case of aggregation, which creates an attribute of an aggregated object, which consists of all grouped objects.
+
+#####XML template:
+```xml
+<query id = "..." type = "nest">
+    <parameters>...</parameters>
+    <schema>
+        <expression ...>...</expression>
+        ...
+        <expression type = "group"/>
+    </schema>
+    <arguments>
+        <query ...>...</query>
+        <expression ...>...</expression>
+    </arguments>
+</query>
+```
+
+The main difference between aggregation and nest operator is that in the second one we save aggregated groups to some new attribute.
+
+####6. Unnest
+
+>The unnest operation is a kind of an inverse for the nest and is constructed as follows. The objects in the base set of the argument must have a q-set valued attribute. The output objects are constructed from each object of the nested q-set augmented with the identity of the incoming base object (and probably its other attributes). The score of the outgoing object should be calculated from the score of an incoming object and a score of nested object. Thus, the unnest operation is also generic.
+
+
+#####XML template:
+```xml
+<query id = "..." type = "unnest">
+    <parameters>...</parameters>
+    <arguments>
+        <query ... ref = "queryWithNestedGroups">...</query>
+        <expression type = "attribute" ref = "queryWithNestedGroups" value = "..."/>
+    </arguments>
+</query>
+```
+
+We need to define an  object attribute where this group is stored to unnest objects with sub groups.
+
+ 
+####7. Group join
+
+>A group join operation which is defined as a join followed by nesting with aggregation on the identity of the first argument. Effectively this operation combines the power of joins and aggregations and both joins and aggregations can be considered as a special case of the group join.
+
+#####XML template:
+```xml
+<query id = "..." type = "group join">
+    <parameters>...</parameters>
+    <schema>
+        <expression ...>...</expression>
+        ...
+        <expression type="function" name = "...">
+            <expression type = "group"/>
+            ...
+        </expression>
+    </schema>
+    <arguments>
+        <query ...>...</query>
+        <query ...>...</query>
+        <expression id = "where clause">...</expression>
+        <expression id = "group by clause">...</expression>
+    </arguments>
+</query>
+```
+
+The group join xml template contains two subqueries to join with predicate and an expression that will be used by aggregation operator. The aggregation function need to be defined in schema tag.
 ---
