@@ -202,8 +202,8 @@ The main difference between aggregation and nest operator is that in the second 
 <query id = "..." type = "unnest">
     <parameters>...</parameters>
     <arguments>
-        <query ... ref = "queryWithNestedGroups">...</query>
-        <expression type = "attribute" ref = "queryWithNestedGroups" value = "..."/>
+        <query ...>...</query>
+        <expression type = "attribute" value = "..."/>
     </arguments>
 </query>
 ```
