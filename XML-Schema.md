@@ -1,4 +1,4 @@
-All these materials are based on [publication](http://dl.acm.org/citation.cfm?doid=2383276.2383278) of Boris Novikov, Anna Yarygina and Natalia Vassilieva
+All these materials are based on [publication](http://dl.acm.org/citation.cfm?doid=2383276.2383278) of Boris Novikov, Anna Yarygina and Natalia Vassilieva.
 
 # General schema
 ```xml
@@ -148,6 +148,21 @@ As shown above, the fusion operator hasn't schema defenition, because of it modi
 
 This template has two subqueries to join with some predicate that can be specified with expression definition.
 
+####4. Aggregation
+
+> The aggregation operation constructs an object of result base set from several objects. It can be considered as a fuzzy replacement and generalization for exact queries with GROUP BY clause, which defines a set of incoming objects to be grouped into a one outgoing object. In addition to grouping based on exact match of values of grouping attributes, the objects can be grouped based on classification, clustering of incoming objects.
+
+#####XML template:
+```xml
+<query id = "..." type = "join">
+    <parameters>...</parameters>
+    <arguments>
+        <query ...>...</query>
+        <query ...>...</query>
+        <expression ...>...</expression>
+    </arguments>
+</query>
+```
 
 | Type        | description   |
 | ------------|---------------|
