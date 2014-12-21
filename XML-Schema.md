@@ -31,7 +31,7 @@ There are such expressions:
 * `function calls`
 * constants
 * object attributes
-* group object
+* list
 
 that can be structured as tree
 >               *
