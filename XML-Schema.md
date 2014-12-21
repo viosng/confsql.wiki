@@ -26,13 +26,12 @@ All these materials are based on the [publication](http://dl.acm.org/citation.cf
 # Elements
 ## 1. Expressions
 There are such expressions:
-* binary: `+, -, *, /, ^, and, or, in, >, <, <=, >=, ==`
+* binary: `+, -, *, /, ^, and, or, >, <, <=, >=, ==`
 * unary : `not, -`
 * `function calls`
 * constants
 * object attributes
 * group object
-* list
 
 that can be structured as tree
 >               *
