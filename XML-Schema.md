@@ -157,7 +157,7 @@ This template has two subqueries to join with some predicate that can be specifi
     <parameters>...</parameters>
     <schema>
         <expression type="function" name = "...">
-            <expression type = "group"/>
+            <expression id = "group_object" type = "group"/>
         </expression>
         ...
     </schema>
