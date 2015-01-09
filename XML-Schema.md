@@ -13,9 +13,9 @@ All these materials are based on the [publication](http://dl.acm.org/citation.cf
         <expression type = "...">...</expression>
     </schema>
     <arguments>
-        <query>...</query>
+        <query id=...>...</query>
         ...
-        <query>...</query>
+        <query id=...>...</query>
         <expression type = "...">...</expression>
         ...
         <expression type = "...">...</expression>
@@ -55,13 +55,13 @@ Schema structure introduces result object's structure that can be declared as ex
 Example:
 ```xml
 <schema>
-    <expression type = "attribute" name = "id" ref = "emp"/>
-    <expression type = "attribute" name = "name" ref = "dep"/>
+    <expression type = "attribute" value= "id" objectReference="emp"/>
+    <expression type = "attribute" value= "name" objectReference="dep"/>
     <expression type = "*">
         <expression type = "constant" value = "3"/>
         <expression type = "+">
-            <expression type = "attribute" name = "salary" ref = "emp"/>
-            <expression type = "attribute" name = "bonus" ref = "dep"/>
+            <expression type = "attribute" value= "salary" objectReference="emp"/>
+            <expression type = "attribute" value= "bonus" objectReference="dep"/>
         </expression>
     </expression>
 </schema>
@@ -83,11 +83,11 @@ Parameters are need to configure our query (to specify query algorithm, its cons
 This tag contains nested query arguments - subqueries and expressions
 ```xml
 <arguments>
-    <query type = "filter">...</query>
-    <query type = "primary">...</query>
+    <query id="q1" type = "filter">...</query>
+    <query id="q2" type = "primary">...</query>
     <expression type = "==">
-        <expression type = "attribute" name = "id" ref = "emp"/>
-        <expression type = "attribute" name = "id" ref = "dep"/>
+        <expression type = "attribute" value= "salary" objectReference="emp"/>
+        <expression type = "attribute" value= "bonus" objectReference="dep"/>
     </expression>
 </arguments>
 ```
@@ -127,7 +127,7 @@ attributes from all arguments are included into the output q-set. Most of specia
 </query>
 ```
 
-As shown above, the fusion operator hasn't schema defenition, because of it modifies result object schema by itself.
+As shown above, the fusion operator hasn't schema definition, because of it modifies result object schema by itself.
 
 ####3. Join
 
